@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+	<title>Winter City - Premium FiveM Server</title>
+	<meta charset="UTF-8">
+	<meta name="description" content="Winter City - ยินดีต้อนรับสู่เซิร์ฟเวอร์ FiveM หิมะที่สมจริงที่สุด">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<!-- Favicon -->
+	<link href="img/favicon.ico" rel="shortcut icon" />
+
+	<!-- Google Fonts -->
+	<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+		rel="stylesheet">
+
+	<!-- Stylesheets -->
+	<link rel="stylesheet" href="css/bootstrap.min.css" />
+	<link rel="stylesheet" href="css/font-awesome.min.css" />
+	<link rel="stylesheet" href="css/owl.carousel.css" />
+	<link rel="stylesheet" href="css/style.css" />
+	<link rel="stylesheet" href="css/animate.css" />
+
+	<style>
+		/* Custom modifications for revamp dashboard layout */
+		.dashboard-widget {
+			animation: floatWidget 4s ease-in-out infinite alternate;
+		}
+
+		@keyframes floatWidget {
+			from {
+				transform: translateY(0);
+			}
+
+			to {
+				transform: translateY(-10px);
+			}
+		}
+
+		.server-stat-badge {
+			background: rgba(255, 255, 255, 0.03);
+			border: 1px solid rgba(255, 255, 255, 0.05);
+			border-radius: 12px;
+			padding: 12px 20px;
+			text-align: center;
+			transition: var(--transition);
+		}
+
+		.server-stat-badge:hover {
+			background: rgba(0, 153, 255, 0.05);
+			border-color: var(--primary);
+		}
+	</style>
+</head>
+
+<body class="single-screen-page">
+	<!-- Page Preloder -->
+	<div id="preloder">
+		<div class="loader"></div>
+	</div>
+
+	<!-- Header section -->
+	<header class="header-section">
+		<div class="container">
+			<a class="site-logo" href="index.html">
+				<img src="img/Logo_NoBG.png" alt="Winter City Logo">
+			</a>
+
+			<nav class="main-menu d-none d-lg-block">
+				<ul>
+					<li class="active"><a href="index.html">หน้าแรก</a></li>
+					<li><a href="shop.html" class="need-login">ร้านค้า</a></li>
+					<li><a href="top-up.html" class="need-login">เติมพอยท์</a></li>
+					<!-- <li><a href="contact.html">ติดต่อเรา</a></li> -->
+				</ul>
+			</nav>
+
+			<div class="user-panel">
+				<!-- keep id EXACTLY "login" for auth.js -->
+				<div id="login">
+					<a href="#" data-toggle="modal" data-target="#modalLogin">เข้าสู่ระบบ</a>
+				</div>
+				<!-- keep id EXACTLY "info" for auth.js -->
+				<div id="info" style="display:none"></div>
+			</div>
+		</div>
+	</header>
+	<!-- Header section end -->
+
+
+
+	<!-- Hero section (Revamped Dashboard Layout) -->
+	<section class="hero-showcase">
+		<!-- Background Slideshow (Can support multiple image slides) -->
+		<div class="hero-slideshow">
+			<div class="slide active" style="background-image: url('img/Banner.png');"></div>
+			<!-- Add more slides as needed: <div class="slide" style="background-image: url('img/image_path.png');"></div> -->
+		</div>
+
+		<div class="container">
+			<div class="row align-items-center">
+				<!-- Left Text & Info -->
+				<div class="col-lg-6 mb-5 mb-lg-0">
+					<div class="hero-tagline"><i class="fa fa-snowflake-o"></i> WELCOME TO</div>
+					<h1 class="hero-title">
+						<span>WINTER CITY</span>
+					</h1>
+					<p class="hero-desc">
+
+					</p>
+
+					<div class="d-flex flex-wrap gap-3 mb-4">
+						<a href="https://discord.gg/WcqFt5u83Q" target="_blank" class="site-btn mr-3 mb-2">
+							<i class="fa fa-gamepad"></i> เข้าดิสคอร์ดเมือง
+						</a>
+						<a href="shop.html" class="site-btn-outline mb-2 need-login">
+							<i class="fa fa-shopping-cart"></i> ไปหน้าร้านค้า
+						</a>
+					</div>
+
+					<!-- Magazine Style News Blocks -->
+					<div class="row mb-4">
+						<!-- <div class="col-4">
+							<div class="news-block-card">
+								<span class="news-block-badge new">NEW</span>
+								<p class="news-block-text">เมืองจำลองสไตล์หิมะเปิดใหม่ ระบบเสถียรฟาร์มง่าย!</p>
+							</div>
+						</div> -->
+						<div class="col-4">
+							<div class="news-block-card">
+								<span class="news-block-badge strategy">RECRUIT</span>
+								<p class="news-block-text">รับสมัครหน่วยงาน ตำรวจ หมอ ช่าง ติดต่อในดิสคอร์ด
+									เพื่อสมัครได้เลย</p>
+							</div>
+						</div>
+						<!-- <div class="col-4">
+							<div class="news-block-card">
+								<span class="news-block-badge racing">EVENT</span>
+								<p class="news-block-text">กิจกรรมตอบคำถามแจกพอยท์ ทุกวัน ส-อา นี้!</p>
+							</div>
+						</div> -->
+					</div>
+
+					<div class="inline-copyright">
+						Copyright &copy; 2026 <strong>WINTER CITY</strong>. All rights reserved.
+					</div>
+				</div>
+
+				<!-- Right Auth Container Widget (Revamped completely) -->
+				<div class="col-lg-5 offset-lg-1">
+					<div class="glass-panel text-center dashboard-widget">
+						<div class="mb-4">
+							<div class="dashboard-logo-wrapper has-bg">
+								<img src="img/Logo_BG.png" alt="Winter City Logo">
+							</div>
+						</div>
+						<h3 class="text-white font-weight-bold mb-2" id="dbWidgetTitle">เข้าสู่ระบบผู้เล่น</h3>
+						<p class="text-muted mb-4 small" id="dbWidgetDesc">เชื่อมต่อบัญชี Steam
+							ของคุณเพื่อสั่งซื้อสินค้าและทำรายการในเว็บไซต์</p>
+
+						<!-- Dynamic Guest View / Login Options -->
+						<div class="py-2" id="dbWidgetAction">
+							<a href="/auth/steam" class="steam-login-btn mb-2">
+								<img src="https://upload.wikimedia.org/wikipedia/commons/8/83/Steam_icon_logo.svg"
+									alt="Steam Icon">
+								เข้าสู่ระบบด้วย Steam
+							</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<!-- Hero section end -->
+
+	<!-- Footer section -->
+	<footer class="footer-section">
+		<div class="container text-center">
+			<ul class="footer-menu d-flex justify-content-center gap-4 mb-3 list-unstyled">
+				<li><a href="index.html">หน้าแรก</a></li>
+				<li><a href="shop.html" class="need-login">ร้านค้า</a></li>
+				<li><a href="top-up.html" class="need-login">เติมพอยท์</a></li>
+				<!-- <li><a href="contact.html">ติดต่อเรา</a></li> -->
+			</ul>
+			<p class="copyright mb-0 text-muted">
+				Copyright &copy;
+				<script>document.write(new Date().getFullYear());</script> <strong>WINTER CITY</strong>. All rights
+				reserved.
+			</p>
+		</div>
+	</footer>
+	<!-- Footer section end -->
+
+	<!-- Modal Login -->
+	<div class="modal fade" id="modalLogin" tabindex="-1" role="dialog" aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered" style="max-width: 400px;">
+			<div class="modal-content text-center p-4">
+				<div class="modal-header border-0 pb-0 justify-content-center">
+					<div class="dashboard-logo-wrapper no-bg mb-2">
+						<img src="img/Logo_NoBG.png" alt="Winter City Logo">
+					</div>
+				</div>
+				<div class="modal-body py-4">
+					<p class="text-muted mb-4" style="font-size: 14px;">เข้าสู่ระบบด้วย Steam เพื่อเริ่มทำรายการ</p>
+
+					<a href="/auth/steam" class="steam-login-btn">
+						<img src="https://upload.wikimedia.org/wikipedia/commons/8/83/Steam_icon_logo.svg"
+							alt="Steam Icon">
+						เข้าสู่ระบบด้วย Steam
+					</a>
+				</div>
+				<div class="modal-footer border-0 justify-content-center pt-0">
+					<button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-4"
+						data-dismiss="modal">ปิดหน้าต่าง</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!--====== Javascripts & Jquery ======-->
+	<script src="js/jquery-3.2.1.min.js"></script>
+	<script src="js/bootstrap.min.js"></script>
+	<script src="js/owl.carousel.min.js"></script>
+	<script src="js/jquery.marquee.min.js"></script>
+	<script src="js/main.js"></script>
+	<script src="js/auth.js"></script>
+</body>
+
+</html>

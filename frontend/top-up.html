@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <title>เติมพอยท์ - Winter City</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="img/favicon.ico">
+
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/font-awesome.min.css">
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .billing-header {
+      background: radial-gradient(circle at center, rgba(0, 153, 255, 0.12) 0%, transparent 70%);
+      padding: 70px 0 40px;
+      text-align: center;
+      position: relative;
+    }
+
+    .billing-header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 150px;
+      height: 2.5px;
+      background: linear-gradient(90deg, transparent, var(--primary), transparent);
+    }
+
+    /* Cyber Futuristic Glass Panel */
+    .cyber-panel {
+      background: rgba(10, 15, 30, 0.7) !important;
+      border: 1px solid rgba(0, 153, 255, 0.2) !important;
+      border-radius: 20px !important;
+      padding: 30px !important;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 20px rgba(0, 153, 255, 0.05);
+      backdrop-filter: blur(20px);
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cyber-panel::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(0, 153, 255, 0.05) 0%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .cyber-panel:hover {
+      border-color: rgba(0, 153, 255, 0.5) !important;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 25px rgba(0, 153, 255, 0.2);
+    }
+
+    /* Futuristic Input Group */
+    .cyber-input-wrapper {
+      position: relative;
+    }
+
+    .cyber-input-wrapper .input-group-text {
+      background: rgba(6, 9, 19, 0.8) !important;
+      border: 1px solid rgba(0, 153, 255, 0.2) !important;
+      border-right: none !important;
+      color: var(--primary) !important;
+      font-size: 24px;
+      font-weight: 800;
+      border-radius: 16px 0 0 16px !important;
+      padding: 0 20px;
+    }
+
+    .custom-amount-input {
+      font-size: 26px !important;
+      font-weight: 900 !important;
+      color: #fff !important;
+      background: rgba(6, 9, 19, 0.8) !important;
+      border: 1px solid rgba(0, 153, 255, 0.2) !important;
+      border-radius: 0 16px 16px 0 !important;
+      height: 65px !important;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+    }
+
+    .custom-amount-input:focus {
+      border-color: var(--primary) !important;
+      box-shadow: 0 0 20px rgba(0, 153, 255, 0.45) !important;
+    }
+
+    /* Futuristic Package Card */
+    .cyber-card {
+      background: rgba(10, 15, 30, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 24px;
+      position: relative;
+      transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .cyber-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--primary);
+      opacity: 0.6;
+      transition: all 0.3s ease;
+    }
+
+    .cyber-card:hover {
+      transform: translateY(-5px) scale(1.02);
+      border-color: var(--primary);
+      background: rgba(0, 153, 255, 0.04);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 153, 255, 0.15);
+    }
+
+    .cyber-card:hover::before {
+      opacity: 1;
+      box-shadow: 0 0 10px var(--primary);
+    }
+
+    .cyber-card-badge {
+      font-size: 10px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: inline-block;
+    }
+
+    .cyber-card-badge.bronze {
+      background: rgba(205, 127, 50, 0.2);
+      color: #cd7f32;
+      border: 1px solid rgba(205, 127, 50,
+          0.4);
+    }
+
+    .cyber-card-badge.silver {
+      background: rgba(192, 192, 192, 0.2);
+      color: #c0c0c0;
+      border: 1px solid rgba(192, 192, 192,
+          0.4);
+    }
+
+    .cyber-card-badge.gold {
+      background: rgba(255, 215, 0, 0.2);
+      color: #ffd700;
+      border: 1px solid rgba(255, 215, 0, 0.4);
+    }
+
+    .cyber-card-badge.platinum {
+      background: rgba(0, 224, 255, 0.2);
+      color: #00e0ff;
+      border: 1px solid rgba(0, 224, 255,
+          0.4);
+    }
+
+    .cyber-card-badge.diamond {
+      background: rgba(255, 71, 87, 0.2);
+      color: #ff4757;
+      border: 1px solid rgba(255, 71, 87,
+          0.4);
+    }
+
+    .cyber-points {
+      font-size: 26px;
+      font-weight: 800;
+      color: #fff;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+    }
+
+    .cyber-points i {
+      color: var(--primary);
+      text-shadow: 0 0 10px var(--primary-glow);
+    }
+
+    /* Top-Up Steps indicator */
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 18px;
+    }
+
+    .step-number {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(0, 153, 255, 0.15);
+      border: 1px solid rgba(0, 153, 255, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 14px;
+      box-shadow: 0 0 10px rgba(0, 153, 255, 0.1);
+      flex-shrink: 0;
+    }
+
+    .step-text {
+      color: var(--text-muted);
+      font-size: 13px;
+      line-height: 1.4;
+      text-align: left;
+    }
+
+    @keyframes pulse {
+      0% {
+        opacity: 0.5;
+      }
+
+      50% {
+        opacity: 1;
+      }
+
+      100% {
+        opacity: 0.5;
+      }
+    }
+
+    .quick-val-btn {
+      background: rgba(6, 9, 19, 0.6);
+      border: 1px solid rgba(0, 153, 255, 0.25);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      min-width: 80px;
+    }
+
+    .quick-val-btn:hover {
+      background: rgba(0, 153, 255, 0.15);
+      border-color: var(--primary);
+      box-shadow: 0 0 15px rgba(0, 153, 255, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .quick-val-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Hide HTML5 Up/Down Spinners */
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    input[type=number] {
+      -moz-appearance: textfield;
+    }
+
+    /* Cyber Plus/Minus Spin Buttons */
+    .cyber-spin-btn {
+      background: rgba(6, 9, 19, 0.8) !important;
+      border: 1px solid rgba(0, 153, 255, 0.2) !important;
+      color: var(--primary) !important;
+      font-size: 18px;
+      font-weight: 800;
+      padding: 0 22px;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      outline: none !important;
+    }
+
+    .cyber-spin-btn:hover {
+      background: rgba(0, 153, 255, 0.15) !important;
+      border-color: var(--primary) !important;
+      color: #fff !important;
+      box-shadow: inset 0 0 10px rgba(0, 153, 255, 0.2);
+    }
+
+    .cyber-spin-btn:active {
+      transform: scale(0.92);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="header-section">
+    <div class="container">
+      <a class="site-logo" href="index.html">
+        <img src="img/Logo_NoBG.png" alt="Winter City Logo">
+      </a>
+
+      <nav class="main-menu d-none d-lg-block">
+        <ul>
+          <li><a href="index.html">หน้าแรก</a></li>
+          <li><a href="shop.html" class="need-login">ร้านค้า</a></li>
+          <li class="active"><a href="top-up.html" class="need-login">เติมพอยท์</a></li>
+          <!-- <li><a href="contact.html">ติดต่อเรา</a></li> -->
+        </ul>
+      </nav>
+
+      <div class="user-panel">
+        <div id="login">
+          <a href="#" data-toggle="modal" data-target="#modalLogin">เข้าสู่ระบบ</a>
+        </div>
+        <div id="info" style="display:none"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- BILLING HEADER -->
+  <div class="billing-header">
+    <div class="container">
+      <div class="hero-tagline"><i class="fa fa-credit-card"></i> Top-up Center</div>
+      <h1 class="text-white font-weight-bold mt-3" style="font-size: 40px;">เติมพอยท์สะสม</h1>
+      <p class="text-muted" style="max-width: 600px; margin: 10px auto 0;">เลือกแพ็กเกจพอยท์ที่คุณต้องการใช้งาน สแกน QR
+        Code เพื่อทำรายการอย่างรวดเร็วและปลอดภัย</p>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <main class="py-5">
+    <div class="container">
+      <div class="row">
+        <!-- Left Side: Interactive Quantum Terminal -->
+        <div class="col-lg-7 mb-5 mb-lg-0">
+          <div class="cyber-panel buy-card" id="customCard" style="height: 100%;">
+            <div class="d-flex align-items-center mb-4">
+              <div
+                style="width: 10px; height: 10px; border-radius: 50%; background: #2ed573; box-shadow: 0 0 10px #2ed573; margin-right: 12px; animation: pulse 1.5s infinite;">
+              </div>
+              <h3 class="text-white font-weight-bold mb-0" style="font-size: 20px; letter-spacing: 1px;"><i
+                  class="fa fa-terminal text-info mr-1"></i> WINTER CITY TOP-UP GATEWAY</h3>
+            </div>
+            <p class="text-muted small mb-4" style="line-height: 1.6; text-align: left;">
+              ระบุจำนวนเงินที่ต้องการเติมเข้าระบบด้วยตนเอง หรือเลือกปุ่มจำนวนเงินด่วนด้านล่างเพื่อเติมอย่างรวดเร็ว
+              (ขั้นต่ำ 50 ฿)</p>
+
+            <!-- Custom Input Group -->
+            <div class="cyber-input-wrapper mb-4">
+              <label class="text-muted small font-weight-bold mb-2 d-block text-left"
+                style="letter-spacing: 0.5px;">AMOUNT TO DEPOSIT (THB)</label>
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <button type="button" class="cyber-spin-btn minus"><i class="fa fa-minus"></i></button>
+                </div>
+                <input id="customAmount" type="number" class="form-control custom-amount-input text-center"
+                  placeholder="ป้อนจำนวนเงิน (บาท) ขั้นต่ำ 50 ฿" min="50" style="border-radius: 0 !important;">
+                <div class="input-group-append">
+                  <button type="button" class="cyber-spin-btn plus"><i class="fa fa-plus"></i></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Values Selector -->
+            <div class="mb-4">
+              <label class="text-muted small font-weight-bold mb-2 d-block text-left"
+                style="letter-spacing: 0.5px;">QUICK VALUE SELECTOR (THB)</label>
+              <div class="d-flex flex-wrap text-left">
+                <button type="button" class="quick-val-btn mr-2 mb-2" data-val="50">50 ฿</button>
+                <button type="button" class="quick-val-btn mr-2 mb-2" data-val="100">100 ฿</button>
+                <button type="button" class="quick-val-btn mr-2 mb-2" data-val="150">150 ฿</button>
+                <button type="button" class="quick-val-btn mr-2 mb-2" data-val="300">300 ฿</button>
+                <button type="button" class="quick-val-btn mr-2 mb-2" data-val="500">500 ฿</button>
+                <button type="button" class="quick-val-btn mr-2 mb-2" data-val="1000">1,000 ฿</button>
+                <button type="button" class="quick-val-btn mr-2 mb-2" data-val="3000">3,000 ฿</button>
+                <button type="button" class="quick-val-btn mr-2 mb-2" data-val="5000">5,000 ฿</button>
+              </div>
+            </div>
+
+            <button class="site-btn w-100 py-3 mb-2 buy-btn"
+              style="height: 55px; font-weight: 800; font-size: 16px; border-radius: 16px; box-shadow: 0 4px 15px rgba(0, 153, 255, 0.4); text-transform: uppercase;">
+              <i class="fa fa-qrcode mr-2"></i> GENERATE SCANNABLE QR
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Side: Step-by-Step Instructions & Promo -->
+        <div class="col-lg-5">
+          <div class="cyber-panel h-100 d-flex flex-column justify-content-between"
+            style="background: rgba(10, 15, 30, 0.45) !important;">
+            <div>
+              <h3 class="text-white font-weight-bold mb-4 text-left" style="font-size: 20px; letter-spacing: 1px;"><i
+                  class="fa fa-info-circle text-info"></i> SYSTEM OPERATION FLOW</h3>
+
+              <div class="step-item">
+                <div class="step-number">1</div>
+                <div class="step-text">ป้อนจำนวนเงินที่ต้องการ หรือคลิกเลือกราคาด่วน (Quick Value)</div>
+              </div>
+              <div class="step-item">
+                <div class="step-number">2</div>
+                <div class="step-text">ตรวจสอบจำนวนเงินและกดสร้างคิวอาร์โค้ดสแกนชำระเงิน</div>
+              </div>
+              <div class="step-item">
+                <div class="step-number">3</div>
+                <div class="step-text">ใช้แอปพลิเคชันธนาคารสแกนและโอนตามยอดทศนิยมที่กำหนด</div>
+              </div>
+            </div>
+
+            <div class="border-top border-secondary pt-3 mt-4" style="border-color: rgba(255,255,255,0.08) !important;">
+              <div class="d-flex align-items-center gap-3 text-left">
+                <i class="fa fa-diamond text-info"
+                  style="font-size: 24px; text-shadow: 0 0 10px rgba(0, 153, 255, 0.6);"></i>
+                <div style="margin-left: 10px;">
+                  <h6 class="text-white mb-1 font-weight-bold">อัตราการเติมพอยท์คือ 1 ฿ = 1 Point</h6>
+                  <p class="text-muted small mb-0">ระบบทำรายการตรวจสอบอัตโนมัติ 24 ชั่วโมง สะดวก ปลอดภัย เชื่อถือได้</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- QR MODAL -->
+  <div class="modal fade" id="qrModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 380px;">
+      <div class="modal-content text-center p-4">
+        <h4 id="qrHeader" class="modal-title font-weight-bold mb-2">สแกนเพื่อชำระเงิน (PromptPay)</h4>
+        <p class="text-muted small mb-3">ระบบยืนยันผลชำระและเพิ่มพอยท์ให้อัตโนมัติ</p>
+        <div id="qrAmount" class="display-4 font-weight-bold text-info mb-3"
+          style="text-shadow: 0 0 10px rgba(0,153,255,0.4);"></div>
+        <div class="bg-white p-3 rounded-lg d-inline-block mx-auto mb-3 shadow-lg"
+          style="border: 2px solid var(--primary); border-radius: 16px;">
+          <img id="qrImg" src="" alt="PromptPay QR Code" class="img-fluid" style="max-width: 220px;">
+        </div>
+        <div id="qrStatus" class="badge badge-info p-2 font-weight-bold mb-3 w-100"
+          style="font-size: 14px; border-radius: 8px;">กำลังรอชำระเงิน…</div>
+        <button class="btn btn-outline-secondary rounded-pill w-100 mt-2" data-dismiss="modal">ปิดหน้าต่าง</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer-section py-4">
+    <div class="container text-center">
+      <p class="copyright mb-0 text-muted">
+        Copyright &copy;
+        <script>document.write(new Date().getFullYear());</script> <strong>WINTER CITY</strong>. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Login Modal -->
+  <div class="modal fade" id="modalLogin" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 400px;">
+      <div class="modal-content text-center p-4">
+        <div class="modal-header border-0 pb-0 justify-content-center">
+          <div class="dashboard-logo-wrapper no-bg mb-2">
+            <img src="img/Logo_NoBG.png" alt="Winter City Logo">
+          </div>
+        </div>
+        <div class="modal-body py-4">
+          <p class="text-muted mb-4" style="font-size: 14px;">โปรดเข้าสู่ระบบด้วย Steam เพื่อเริ่มใช้งาน</p>
+
+          <a href="/auth/steam" class="steam-login-btn">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/8/83/Steam_icon_logo.svg" alt="Steam Icon">
+            เข้าสู่ระบบด้วย Steam
+          </a>
+        </div>
+        <div class="modal-footer border-0 justify-content-center pt-0">
+          <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-4"
+            data-dismiss="modal">ปิดหน้าต่าง</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- scripts -->
+  <script src="js/jquery-3.2.1.min.js"></script>
+  <script src="js/bootstrap.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    if (!localStorage.getItem('jwt')) location = 'login.html';
+  </script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const jwt = localStorage.getItem('jwt');
+      if (!jwt) return;
+
+      // Quick value button listener
+      document.querySelectorAll('.quick-val-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('customAmount').value = btn.dataset.val;
+        });
+      });
+
+      // Plus/Minus spin button listeners
+      const amountInput = document.getElementById('customAmount');
+      document.querySelector('.cyber-spin-btn.minus').addEventListener('click', () => {
+        let val = Number(amountInput.value) || 0;
+        val = Math.max(0, val - 50);
+        amountInput.value = val > 0 ? val : '';
+      });
+
+      document.querySelector('.cyber-spin-btn.plus').addEventListener('click', () => {
+        let val = Number(amountInput.value) || 0;
+        val += 50;
+        amountInput.value = val;
+      });
+
+      document.querySelectorAll('.buy-card .buy-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const card = btn.closest('.buy-card');
+          let amount = card.id === 'customCard'
+            ? Number(document.getElementById('customAmount').value)
+            : Number(card.dataset.amount);
+
+          if (!amount || amount < 50) { alert('โปรดระบุจำนวนเงินขั้นต่ำ 50 ฿'); return; }
+          if (amount > 150000) { alert('โปรดระบุจำนวนเงินไม่เกิน 150,000 ฿'); return; }
+
+          try {
+            const r = await fetch('/pay/qr', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${jwt}`
+              },
+              body: JSON.stringify({ amount })
+            });
+            const d = await r.json();
+            if (!r.ok) throw new Error(d.error || 'payment_failed');
+
+            showQR(d.qr, d.expiresAt, d.chargeId, d.amount);
+          } catch (e) { alert(e.message); }
+        });
+      });
+
+      let pollTimer, countdownTimer;
+
+      function showQR(url, expiresAt, chargeId, amount) {
+        $('#qrImg').attr('src', url);
+        $('#qrAmount').text(amount.toFixed(2) + ' ฿');
+
+        const totalMs = (expiresAt * 1000) - Date.now();
+        runCountdown(Math.floor(totalMs / 1000));
+
+        $('#qrModal').modal({ backdrop: 'static', keyboard: false });
+        pollStatus(chargeId);
+      }
+
+      function runCountdown(secLeft) {
+        updateStatus(secLeft);
+
+        clearInterval(countdownTimer);
+        countdownTimer = setInterval(() => {
+          secLeft--;
+          updateStatus(secLeft);
+
+          if (secLeft <= 0) {
+            clearInterval(countdownTimer);
+            $('#qrStatus').text('QR หมดอายุแล้ว โปรดทำรายการใหม่');
+          }
+        }, 1000);
+      }
+
+      function updateStatus(sec) {
+        const mm = String(Math.floor(sec / 60)).padStart(2, '0');
+        const ss = String(sec % 60).padStart(2, '0');
+        $('#qrStatus').text(`QR หมดอายุใน ${mm}:${ss}`);
+      }
+
+      function pollStatus(id, n = 0) {
+        pollTimer = setTimeout(async () => {
+          try {
+            const r = await fetch(`/pay/status/${id}`, {
+              headers: { Authorization: `Bearer ${localStorage.getItem('jwt')}` }
+            });
+            const res = await r.json();
+
+            if (res.paid) {
+              clearInterval(countdownTimer);
+              $('#qrModal').modal('hide');
+              return location = 'thank-you.html';
+            }
+          } catch { }
+
+          if (++n < 45) pollStatus(id, n);
+        }, 4000);
+      }
+    });
+  </script>
+</body>
+
+</html>

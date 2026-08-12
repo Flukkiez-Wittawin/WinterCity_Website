@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+	<title>ติดต่อเรา - Winter City</title>
+	<meta charset="UTF-8">
+	<meta name="description" content="Winter City Contact">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link href="img/favicon.ico" rel="shortcut icon" />
+
+	<!-- Google Fonts -->
+	<link
+		href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap"
+		rel="stylesheet">
+
+	<!-- Stylesheets -->
+	<link rel="stylesheet" href="css/bootstrap.min.css" />
+	<link rel="stylesheet" href="css/font-awesome.min.css" />
+	<link rel="stylesheet" href="css/owl.carousel.css" />
+	<link rel="stylesheet" href="css/style.css" />
+	<link rel="stylesheet" href="css/animate.css" />
+</head>
+
+<body class="single-screen-page">
+	<!-- Page Preloder -->
+	<div id="preloder">
+		<div class="loader"></div>
+	</div>
+
+	<!-- Header section -->
+	<header class="header-section">
+		<div class="container d-flex align-items-center justify-content-between">
+			<a class="site-logo" href="index.html">
+				<img src="img/Logo_NoBG.png" alt="Winter City Logo">
+			</a>
+
+			<div class="user-panel">
+				<div id="login">
+					<a href="#" data-toggle="modal" data-target="#modalLogin">เข้าสู่ระบบ</a>
+				</div>
+				<div id="info" style="display:none"></div>
+			</div>
+
+			<div class="nav-switch"><i class="fa fa-bars"></i></div>
+
+			<nav class="main-menu">
+				<ul>
+					<li><a href="index.html">หน้าแรก</a></li>
+					<li><a href="shop.html" class="need-login">ร้านค้า</a></li>
+					<li><a href="top-up.html" class="need-login">เติมพอยท์</a></li>
+					<li class="active"><a href="contact.html">ติดต่อเรา</a></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+
+	<!-- Latest news section -->
+	<div class="latest-news-section">
+		<div class="ln-title">Winter City News</div>
+		<div class="news-ticker">
+			<div class="news-ticker-contant">
+				<div class="nt-item"><span class="new">NEW</span> เมืองเปิดใหม่ฟาร์มง่าย สังคมดีน่าอยู่
+					พร้อมให้บริการแล้ววันนี้</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Contact section -->
+	<section class="py-5">
+		<div class="container py-5 text-center">
+			<div class="glass-card p-5 mx-auto" style="max-width: 650px;">
+				<i class="fa fa-comments text-info mb-3"
+					style="font-size: 54px; text-shadow: 0 0 20px rgba(0,153,255,0.6);"></i>
+				<h2 class="text-white font-weight-bold mb-3">ช่องทางการติดต่อทีมงาน</h2>
+				<p class="text-muted mb-4" style="font-size: 16px;">หากพบปัญหาการใช้งาน มีคำถามเกี่ยวกับระบบ
+					หรือต้องการเปิด Ticket สอบถาม สามารถติดต่อทีมงานผ่าน Discord ได้ตลอด 24 ชม.</p>
+
+				<a href="https://discord.gg/WcqFt5u83Q" target="_blank" class="site-btn py-3 px-5"
+					style="font-size: 18px;">
+					<i class="fa fa-discord mr-2"></i> เปิด Ticket ติดต่อใน Discord
+				</a>
+				<div class="inline-copyright">
+					Copyright &copy; 2026 <strong>WINTER CITY</strong>. All rights reserved.
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Footer section -->
+	<footer class="footer-section py-4 mt-auto">
+		<div class="container text-center">
+			<p class="copyright mb-0 text-muted">
+				Copyright &copy;
+				<script>document.write(new Date().getFullYear());</script> <strong>WINTER CITY</strong>. All rights
+				reserved.
+			</p>
+		</div>
+	</footer>
+
+	<!-- Modal Login -->
+	<div class="modal fade" id="modalLogin" tabindex="-1" role="dialog" aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered" style="max-width: 400px;">
+			<div class="modal-content text-center p-4">
+				<div class="modal-header border-0 pb-0 justify-content-center">
+					<div class="dashboard-logo-wrapper no-bg mb-2">
+						<img src="img/Logo_NoBG.png" alt="Winter City Logo">
+					</div>
+				</div>
+				<div class="modal-body py-4">
+					<p class="text-muted mb-4" style="font-size: 14px;">โปรดเลือกช่องทางเข้าสู่ระบบด้วย Steam
+						เพื่อเริ่มใช้งาน</p>
+
+					<a href="/auth/steam" class="steam-login-btn">
+						<img src="https://upload.wikimedia.org/wikipedia/commons/8/83/Steam_icon_logo.svg"
+							alt="Steam Icon">
+						เข้าสู่ระบบด้วย Steam
+					</a>
+				</div>
+				<div class="modal-footer border-0 justify-content-center pt-0">
+					<button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-4"
+						data-dismiss="modal">ปิดหน้าต่าง</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!--====== Javascripts ======-->
+	<script src="js/jquery-3.2.1.min.js"></script>
+	<script src="js/bootstrap.min.js"></script>
+	<script src="js/main.js"></script>
+	<script src="js/auth.js"></script>
+</body>
+
+</html>

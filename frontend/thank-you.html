@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <title>ทำรายการสำเร็จ - Winter City</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="img/favicon.ico">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/font-awesome.min.css">
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background-color: var(--bg-dark);
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+  </style>
+</head>
+
+<body class="single-screen-page">
+  <div id="preloder">
+    <div class="loader"></div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header-section">
+    <div class="container d-flex align-items-center justify-content-between">
+      <a class="site-logo" href="index.html">
+        <img src="img/Logo_NoBG.png" alt="Winter City Logo">
+      </a>
+
+      <div class="user-panel">
+        <div id="login">
+          <a href="#" data-toggle="modal" data-target="#modalLogin">เข้าสู่ระบบ</a>
+        </div>
+        <div id="info" style="display:none"></div>
+      </div>
+
+      <div class="nav-switch"><i class="fa fa-bars"></i></div>
+
+      <nav class="main-menu">
+        <ul>
+          <li><a href="index.html">หน้าแรก</a></li>
+          <li><a href="shop.html" class="need-login">ร้านค้า</a></li>
+          <li><a href="top-up.html" class="need-login">เติมพอยท์</a></li>
+          <!-- <li><a href="contact.html">ติดต่อเรา</a></li> -->
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+    <div class="glass-card text-center p-5 mx-auto" style="max-width: 460px;">
+      <i class="fa fa-check-circle text-info mb-3"
+        style="font-size: 64px; text-shadow: 0 0 25px rgba(0,153,255,0.7);"></i>
+      <h2 class="text-white font-weight-bold mb-3">ขอบคุณสำหรับรายการ!</h2>
+      <p class="text-muted mb-4" style="font-size: 16px;">
+        ระบบทำการยืนยันยอดชำระเรียบร้อยแล้ว<br>พอยท์ได้ถูกเพิ่มเข้าสู่บัญชีของคุณเรียบร้อยแล้วครับ</p>
+      <a href="index.html" class="site-btn py-3 px-4 w-100" style="font-size: 16px;">
+        <i class="fa fa-home mr-1"></i> กลับสู่หน้าหลัก
+      </a>
+      <div class="inline-copyright">
+        Copyright &copy; 2026 <strong>WINTER CITY</strong>. All rights reserved.
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer-section py-4 mt-auto">
+    <div class="container text-center">
+      <p class="copyright mb-0 text-muted">
+        Copyright &copy;
+        <script>document.write(new Date().getFullYear());</script> <strong>WINTER CITY</strong>. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Login Modal -->
+  <div class="modal fade" id="modalLogin" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 400px;">
+      <div class="modal-content text-center p-4">
+        <div class="modal-header border-0 pb-0 justify-content-center">
+          <div class="dashboard-logo-wrapper no-bg mb-2">
+            <img src="img/Logo_NoBG.png" alt="Winter City Logo">
+          </div>
+        </div>
+        <div class="modal-body py-4">
+          <p class="text-muted mb-4" style="font-size: 14px;">โปรดเลือกช่องทางเข้าสู่ระบบด้วย Steam เพื่อเริ่มใช้งาน</p>
+
+          <a href="/auth/steam" class="steam-login-btn">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/8/83/Steam_icon_logo.svg" alt="Steam Icon">
+            เข้าสู่ระบบด้วย Steam
+          </a>
+        </div>
+        <div class="modal-footer border-0 justify-content-center pt-0">
+          <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-4"
+            data-dismiss="modal">ปิดหน้าต่าง</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/jquery-3.2.1.min.js"></script>
+  <script src="js/bootstrap.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+
+</html>

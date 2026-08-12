@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="utf-8">
+  <title>ร้านค้า - Winter City</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="img/favicon.ico">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/font-awesome.min.css">
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .shop-header {
+      background: linear-gradient(rgba(0, 153, 255, 0.05) 0%, transparent 100%);
+      padding: 60px 0 40px;
+      text-align: center;
+      border-bottom: 1px solid rgba(0, 153, 255, 0.05);
+    }
+
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .border-dashed {
+      border-style: dashed !important;
+    }
+
+    #imageDropZone.dragover {
+      background: rgba(0, 153, 255, 0.15) !important;
+      border-color: var(--primary) !important;
+      box-shadow: 0 0 15px rgba(0, 153, 255, 0.3);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============== NAV ============== -->
+  <header class="header-section">
+    <div class="container d-flex align-items-center justify-content-between">
+      <a class="site-logo" href="index.html">
+        <img src="img/Logo_NoBG.png" alt="Winter City Logo">
+      </a>
+
+      <nav class="main-menu d-none d-lg-block">
+        <ul>
+          <li><a href="index.html">หน้าแรก</a></li>
+          <li class="active"><a href="shop.html" class="need-login">ร้านค้า</a></li>
+          <li><a href="top-up.html" class="need-login">เติมพอยท์</a></li>
+          <!-- <li><a href="contact.html">ติดต่อเรา</a></li> -->
+        </ul>
+      </nav>
+
+      <div class="user-panel">
+        <div id="login">
+          <a href="#" data-toggle="modal" data-target="#modalLogin">เข้าสู่ระบบ</a>
+        </div>
+        <div id="info" style="display:none"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SHOP HEADER -->
+  <div class="shop-header">
+    <div class="container">
+      <div class="hero-tagline"><i class="fa fa-shopping-cart"></i> Winter Store</div>
+      <h1 class="text-white font-weight-bold mt-3" style="font-size: 40px;">ร้านค้า</h1>
+      <p class="text-muted" style="max-width: 600px; margin: 10px auto 0;">เลือกแลกซื้อไอเทมในเกม ยานพาหนะ
+        และของรางวัลพิเศษมากมายภายในเซิร์ฟเวอร์</p>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <main class="py-5">
+    <div class="container">
+      <!-- Admin Panel Bar (Hidden for guests/normal users) -->
+      <div id="adminPanelBar" class="mb-4 text-right" style="display:none;">
+        <button class="btn btn-info rounded-pill px-4" id="addItemBtn"
+          style="background:var(--primary-gradient); border:none; font-weight:700;">
+          <i class="fa fa-plus-circle mr-1"></i> เพิ่มสินค้าใหม่
+        </button>
+      </div>
+
+      <div id="itemsRow" class="shop-grid"></div>
+    </div>
+  </main>
+
+  <footer class="footer-section mt-auto py-4">
+    <div class="container text-center">
+      <p class="copyright mb-0 text-muted">
+        Copyright &copy;
+        <script>document.write(new Date().getFullYear());</script> <strong>WINTER CITY</strong>. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- confirm-purchase modal -->
+  <div class="modal fade" id="buyModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 400px;">
+      <div class="modal-content text-center p-4">
+        <div class="modal-header border-0 pb-0 justify-content-center">
+          <h4 class="modal-title font-weight-bold" style="color: #0099ff;">ยืนยันการทำรายการ</h4>
+        </div>
+        <div class="modal-body py-4 text-white" id="mBody" style="font-size: 16px;"></div>
+        <div class="modal-footer border-0 justify-content-center pt-0">
+          <button class="btn btn-outline-secondary rounded-pill px-4" data-dismiss="modal">ยกเลิก</button>
+          <button class="btn btn-info rounded-pill px-4" id="mOk"
+            style="background: var(--primary-gradient); border: none; font-weight: 700;">ซื้อสินค้า</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div class="modal fade" id="modalLogin" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 400px;">
+      <div class="modal-content text-center p-4">
+        <div class="modal-header border-0 pb-0 justify-content-center">
+          <div class="dashboard-logo-wrapper no-bg mb-2">
+            <img src="img/Logo_NoBG.png" alt="Winter City Logo">
+          </div>
+        </div>
+        <div class="modal-body py-4">
+          <p class="text-muted mb-4" style="font-size: 14px;">โปรดเลือกช่องทางเข้าสู่ระบบด้วย Steam เพื่อเริ่มใช้งาน</p>
+
+          <a href="/auth/steam" class="steam-login-btn">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/8/83/Steam_icon_logo.svg" alt="Steam Icon">
+            เข้าสู่ระบบด้วย Steam
+          </a>
+        </div>
+        <div class="modal-footer border-0 justify-content-center pt-0">
+          <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-4"
+            data-dismiss="modal">ปิดหน้าต่าง</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add/Edit Item Modal -->
+  <div class="modal fade" id="itemFormModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content p-4">
+        <h4 id="itemFormHeader" class="modal-title font-weight-bold mb-3 text-white">จัดการข้อมูลสินค้า</h4>
+        <div class="modal-body py-0">
+          <input type="hidden" id="formItemId">
+          <div class="form-group mb-3">
+            <label class="text-muted small">ชื่อสินค้า</label>
+            <input type="text" id="formItemName" class="form-control bg-dark text-white border-secondary"
+              placeholder="ระบุชื่อสินค้า">
+          </div>
+          <div class="form-group mb-3">
+            <label class="text-muted small">ราคาสินค้า (Points)</label>
+            <input type="number" id="formItemPrice" class="form-control bg-dark text-white border-secondary"
+              placeholder="ระบุราคา">
+          </div>
+          <div class="form-group mb-3">
+            <label class="text-muted small">รูปภาพสินค้า (อัปโหลดโดยลากไฟล์ใส่ หรือวางลิงก์รูปภาพ)</label>
+
+            <!-- Drag and Drop Zone -->
+            <div id="imageDropZone" class="mb-2 p-3 text-center border-dashed rounded-lg"
+              style="border: 2px dashed rgba(0, 153, 255, 0.4); background: rgba(6, 9, 19, 0.5); cursor: pointer; transition: all 0.3s ease; border-radius: 12px;">
+              <i class="fa fa-cloud-upload text-info" style="font-size: 24px; margin-bottom: 8px;"></i>
+              <p class="text-white small mb-1">ลากไฟล์รูปภาพมาวางที่นี่ หรือ <span
+                  class="text-info font-weight-bold">คลิกเพื่อเลือกไฟล์</span></p>
+              <p class="text-muted mb-0" style="font-size: 11px;">รองรับ JPG, PNG, WEBP (จำกัด 1 รูป)</p>
+              <input type="file" id="fileInput" accept="image/*" style="display: none;">
+            </div>
+
+            <!-- OR separator -->
+            <div class="text-center text-muted small my-2">-- หรือใส่ลิงก์รูปภาพ --</div>
+
+            <!-- URL Input Field -->
+            <input type="text" id="formItemImgUrl" class="form-control bg-dark text-white border-secondary text-center"
+              placeholder="วางลิงก์รูปภาพที่นี่ (URL)..." style="font-size: 13px;">
+          </div>
+
+          <!-- Live Preview Area -->
+          <div class="form-group mb-3 text-center" id="imagePreviewContainer" style="display: none;">
+            <label class="text-muted small d-block mb-2">ตัวอย่างรูปภาพ</label>
+            <div style="position: relative; display: inline-block; max-width: 100%;">
+              <img id="imagePreview" src="" alt="Preview" class="img-thumbnail rounded"
+                style="max-height: 150px; background: rgba(0,0,0,0.5); border-color: var(--glass-border);">
+              <button type="button" id="clearImageBtn" class="btn btn-danger btn-sm rounded-circle"
+                style="position: absolute; top: -10px; right: -10px; width: 26px; height: 26px; padding: 0; line-height: 26px; font-size: 12px; border: none;">
+                <i class="fa fa-times"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer border-0 justify-content-end pb-0">
+          <button class="btn btn-outline-secondary rounded-pill px-4" data-dismiss="modal">ยกเลิก</button>
+          <button class="btn btn-info rounded-pill px-4" id="saveItemBtn"
+            style="background: var(--primary-gradient); border: none; font-weight: 700;">บันทึกข้อมูล</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Zoom Modal -->
+  <div class="modal fade" id="imageZoomModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg" style="max-width: 650px;">
+      <div class="modal-content text-center p-2"
+        style="background: rgba(10, 15, 30, 0.9); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); backdrop-filter: blur(20px);">
+        <div class="modal-header border-0 justify-content-end p-0">
+          <button type="button" class="close text-white p-2" data-dismiss="modal"
+            style="font-size: 28px; line-height: 1; outline: none; border: none; background: transparent;">&times;</button>
+        </div>
+        <div class="modal-body p-2">
+          <img id="zoomedImg" src="" alt="Full View" class="img-fluid rounded-lg"
+            style="max-height: 80vh; box-shadow: 0 0 30px rgba(0, 153, 255, 0.25); pointer-events: none;">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="js/jquery-3.2.1.min.js"></script>
+  <script src="js/bootstrap.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+
+  <script>
+    if (!localStorage.getItem('jwt')) location = 'login.html';
+  </script>
+
+  <script>
+    (async () => {
+      const jwt = localStorage.getItem('jwt');
+      if (!jwt) { location = 'login.html'; }
+      const row = document.getElementById('itemsRow');
+      const modal = $('#buyModal');
+      let buyId = null;
+
+      // Detect and show Admin controls
+      const cachedMe = localStorage.getItem('me');
+      let me = {};
+      try { if (cachedMe) me = JSON.parse(cachedMe); } catch { }
+      const isAdmin = me.role === 'ADMIN';
+
+      if (isAdmin) {
+        document.getElementById('adminPanelBar').style.display = 'block';
+      }
+
+      try {
+        const r = await fetch('/shop/items', { headers: { Authorization: 'Bearer ' + jwt } });
+        if (!r.ok) throw new Error(r.status);
+        const items = await r.json();
+        if (!Array.isArray(items)) throw new Error('bad json');
+
+        if (!items.length) {
+          row.innerHTML = '<div style="grid-column: 1 / -1; text-align: center;"><p class="py-5 text-muted">ขณะนี้ไม่มีสินค้าจัดจำหน่าย</p></div>';
+        } else {
+          items.forEach(it => {
+            const adminButtons = isAdmin ? `
+              <button class="btn btn-sm btn-outline-warning edit-item-btn mr-1 rounded-circle" style="width: 36px; height: 36px; padding: 0;" data-id="${it.id}" data-price="${it.price}" data-name="${it.name}" data-img="${it.img_url}">
+                <i class="fa fa-edit"></i>
+              </button>
+              <button class="btn btn-sm btn-outline-danger delete-item-btn mr-1 rounded-circle" style="width: 36px; height: 36px; padding: 0;" data-id="${it.id}">
+                <i class="fa fa-trash"></i>
+              </button>
+            ` : '';
+
+            // Calculate Badge: Hot (sales >= 5), New (added within 7 days)
+            let badgeHtml = '';
+            const createdDate = new Date(it.created_at || Date.now());
+            const diffTime = Math.abs(new Date() - createdDate);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+            if (it.sales >= 5) {
+              badgeHtml = '<span class="shop-card-badge hot" style="background:#ff4757; border-color:#ff4757; color:#fff;">HOT</span>';
+            } else if (diffDays <= 7) {
+              badgeHtml = '<span class="shop-card-badge new" style="background:#2ed573; border-color:#2ed573; color:#fff;">NEW</span>';
+            }
+
+            row.insertAdjacentHTML('beforeend', `
+            <div class="shop-card">
+              <div class="shop-card-img-wrapper">
+                <img src="${it.img_url}" alt="${it.name}" onerror="this.src='img/slider-1.jpg'">
+                ${badgeHtml}
+              </div>
+              <div class="shop-body">
+                <div class="shop-title">${it.name}</div>
+                <div class="shop-price-section">
+                  <div class="price"><i class="fa fa-diamond"></i> ${it.price}</div>
+                  <div class="d-flex align-items-center">
+                    ${adminButtons}
+                    <button class="cart-btn" data-id="${it.id}" data-price="${it.price}" data-name="${it.name}">
+                      <i class="fa fa-shopping-cart"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>`);
+          });
+        }
+      } catch (e) {
+        row.innerHTML = '<div style="grid-column: 1 / -1; text-align: center;"><p class="py-5 text-danger">ไม่สามารถดึงข้อมูลสินค้าได้</p></div>';
+      }
+
+      // Card clicks delegation
+      row.addEventListener('click', async e => {
+        // Zoom image action
+        const imgEl = e.target.closest('.shop-card-img-wrapper img');
+        if (imgEl) {
+          document.getElementById('zoomedImg').src = imgEl.src;
+          $('#imageZoomModal').modal('show');
+          return;
+        }
+
+        // Delete action
+        const db = e.target.closest('.delete-item-btn');
+        if (db) {
+          if (!confirm('คุณแน่ใจว่าต้องการลบสินค้านี้หรือไม่?')) return;
+          try {
+            const r = await fetch('/admin/items/' + db.dataset.id, {
+              method: 'DELETE',
+              headers: { Authorization: 'Bearer ' + jwt }
+            });
+            if (!r.ok) throw new Error('delete failed');
+            alert('ลบสินค้าสำเร็จ! ✓'); location.reload();
+          } catch (e) { alert(e.message); }
+          return;
+        }
+
+        // Edit action
+        const eb = e.target.closest('.edit-item-btn');
+        if (eb) {
+          document.getElementById('formItemId').value = eb.dataset.id;
+          document.getElementById('formItemName').value = eb.dataset.name;
+          document.getElementById('formItemPrice').value = eb.dataset.price;
+          document.getElementById('formItemImgUrl').value = eb.dataset.img;
+          document.getElementById('itemFormHeader').textContent = 'แก้ไขข้อมูลสินค้า';
+          if (eb.dataset.img) {
+            showPreview(eb.dataset.img);
+          } else {
+            hidePreview();
+          }
+          $('#itemFormModal').modal('show');
+          return;
+        }
+
+        // Purchase action
+        const b = e.target.closest('.cart-btn'); if (!b) return;
+        buyId = b.dataset.id;
+        document.getElementById('mBody').innerHTML =
+          `คุณต้องการแลกซื้อ <strong>“${b.dataset.name}”</strong><br>ในราคา <span class="text-info font-weight-bold">${b.dataset.price} Points</span> หรือไม่?`;
+        modal.modal('show');
+      });
+
+      // Drag and Drop Event Listeners
+      const dropZone = document.getElementById('imageDropZone');
+      const fileInput = document.getElementById('fileInput');
+      const imgUrlInput = document.getElementById('formItemImgUrl');
+      const previewContainer = document.getElementById('imagePreviewContainer');
+      const previewImg = document.getElementById('imagePreview');
+      const clearBtn = document.getElementById('clearImageBtn');
+
+      dropZone.addEventListener('click', () => fileInput.click());
+
+      dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('dragover');
+      });
+      dropZone.addEventListener('dragleave', () => {
+        dropZone.classList.remove('dragover');
+      });
+      dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('dragover');
+        if (e.dataTransfer.files.length) {
+          handleFile(e.dataTransfer.files[0]);
+        }
+      });
+
+      fileInput.addEventListener('change', () => {
+        if (fileInput.files.length) {
+          handleFile(fileInput.files[0]);
+        }
+      });
+
+      imgUrlInput.addEventListener('input', () => {
+        const val = imgUrlInput.value.trim();
+        if (val) {
+          showPreview(val);
+        } else {
+          hidePreview();
+        }
+      });
+
+      clearBtn.addEventListener('click', () => {
+        fileInput.value = '';
+        imgUrlInput.value = '';
+        hidePreview();
+      });
+
+      function handleFile(file) {
+        if (!file.type.startsWith('image/')) {
+          alert('โปรดเลือกไฟล์รูปภาพเท่านั้น');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const base64 = e.target.result;
+          imgUrlInput.value = base64;
+          showPreview(base64);
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function showPreview(src) {
+        previewImg.src = src;
+        previewContainer.style.display = 'block';
+      }
+
+      function hidePreview() {
+        previewImg.src = '';
+        previewContainer.style.display = 'none';
+      }
+
+      // Add click
+      const addBtn = document.getElementById('addItemBtn');
+      if (addBtn) {
+        addBtn.onclick = () => {
+          document.getElementById('formItemId').value = '';
+          document.getElementById('formItemName').value = '';
+          document.getElementById('formItemPrice').value = '';
+          document.getElementById('formItemImgUrl').value = '';
+          document.getElementById('itemFormHeader').textContent = 'เพิ่มสินค้าใหม่';
+          hidePreview();
+          $('#itemFormModal').modal('show');
+        };
+      }
+
+      // Save click
+      document.getElementById('saveItemBtn').onclick = async () => {
+        const id = document.getElementById('formItemId').value;
+        const name = document.getElementById('formItemName').value;
+        const price = document.getElementById('formItemPrice').value;
+        const img_url = document.getElementById('formItemImgUrl').value;
+
+        if (!name || !price || !img_url) { alert('โปรดกรอกข้อมูลให้ครบถ้วน'); return; }
+
+        const url = id ? '/admin/items/' + id : '/admin/items';
+        const method = id ? 'PUT' : 'POST';
+
+        try {
+          const r = await fetch(url, {
+            method,
+            headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + jwt },
+            body: JSON.stringify({ name, price, img_url })
+          });
+          const j = await r.json();
+          if (!r.ok) throw new Error(j.error || 'save failed');
+          alert('บันทึกสินค้าสำเร็จ! ✓'); location.reload();
+        } catch (e) { alert(e.message); }
+      };
+
+      // Confirm Purchase click
+      document.getElementById('mOk').onclick = async () => {
+        if (!buyId) return;
+        try {
+          const r = await fetch('/shop/buy', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + jwt },
+            body: JSON.stringify({ item_id: Number(buyId) })
+          });
+          const j = await r.json();
+          if (!r.ok) throw new Error(j.error || 'failed');
+          modal.modal('hide');
+          alert('สั่งซื้อสินค้าสำเร็จ! ✓'); location.reload();
+        } catch (e) { alert(e.message); }
+      };
+    })();
+  </script>
+</body>
+
+</html>

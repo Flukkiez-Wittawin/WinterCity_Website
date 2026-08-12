@@ -1,0 +1,23 @@
+{
+  "name": "wintercity-website-backend",
+  "version": "1.0.0",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.5.0",
+    "express": "^5.1.0",
+    "express-session": "^1.18.1",
+    "express.js": "^1.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.14.1",
+    "node-fetch": "^2.7.0",
+    "omise": "^1.0.0",
+    "passport": "^0.7.0",
+    "passport-discord": "^0.1.4",
+    "passport-steam": "^1.0.18",
+    "sequelize": "^6.37.8",
+    "undici": "^8.10.0"
+  }
+}
